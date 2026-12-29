@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product data transfer study</title>
+<meta name="claude:search" content="A plain, personal questionnaire about moving product data between engineering systems such as CAD, PLM and ERP. Participants read a short letter and consent form, add their details, answer ten questions one page at a time, check their answers and submit. White form sheet on blue squared engineering paper, slab headings, PLM data migration survey.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1a1d23;--mute:#555d69;--line:#c5ccd6;--box:#565f6d;--blue:#173f8a;--on:#fff;--soft:#eef3fb;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#f3f7fc;background-image:linear-gradient(#d5e1f1 1px,transparent 1px),linear-gradient(90deg,#d5e1f1 1px,transparent 1px);background-size:24px 24px}
+body{margin:0;color:var(--ink);font:19px/1.5 "Source Sans 3","Segoe UI",sans-serif;overflow-x:clip}
+.sheet{max-width:800px;margin:clamp(0px,5vw,56px) auto;background:#fff;border:1.5px solid var(--blue)}
+.w{padding-inline:clamp(20px,6vw,56px)}
+h1,h2,legend{font-family:"Zilla Slab",Rockwell,Georgia,serif}h1,h2,h3{line-height:1.15;margin:0;font-weight:700;text-wrap:balance}h1{font-size:clamp(32px,5.4vw,44px)}h1:focus{outline:none}h2{font-size:22px;margin:36px 0 10px}
+p{margin:0 0 14px}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #e58a00;outline-offset:2px}
+header{border-bottom:1.5px solid var(--blue)}
+header .w{display:flex;justify-content:space-between;gap:16px;padding-block:14px;font-size:16px}header b{font-weight:700}header span{color:var(--mute);text-align:right}
+#p{height:6px;background:var(--blue);width:0;transition:width .3s}
+.ln{display:flex;flex-wrap:wrap;gap:4px 24px}.ln a{color:var(--blue);text-underline-offset:3px;padding:6px 0;overflow-wrap:anywhere}
+.me{display:flow-root;margin-bottom:6px}.me img{float:right;width:clamp(96px,24vw,168px);aspect-ratio:4/5;object-fit:cover;border:1.5px solid var(--blue);margin:4px 0 12px 24px}
+main{padding-block:clamp(26px,5vw,52px) 40px}
+#back{border:0;background:none;padding:0;min-height:44px;color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-bottom:8px}
+#note{color:var(--mute)}#sub{color:var(--mute);margin-top:10px}
+#err{color:var(--red);font-weight:700;border-left:5px solid var(--red);padding:6px 0 6px 14px;margin:18px 0}
+#body{margin-top:22px}
+fieldset{border:0;margin:0 0 26px;padding:0}legend{font-weight:700;font-size:20px;padding:0;margin-bottom:8px}
+.o{display:flex;gap:14px;align-items:flex-start;padding:10px 0;cursor:pointer}.o input{flex:none;width:26px;height:26px;margin:1px 0 0;accent-color:var(--blue);cursor:pointer}.o:hover span{text-decoration:underline;text-underline-offset:3px}
+.f{display:block;margin-bottom:22px}.f>span{display:block;font-weight:700;margin-bottom:6px}.f em{font-style:normal;font-weight:400;color:var(--mute)}
+.f input,.f textarea{display:block;width:100%;border:2px solid var(--box);border-radius:0;background:var(--bg);padding:10px 12px;min-height:50px}.f textarea{min-height:96px;resize:vertical}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.go{border:0;border-radius:0;background:var(--blue);color:var(--on);font-weight:700;font-size:19px;padding:13px 30px;min-height:52px;cursor:pointer;margin-top:8px}.go:hover{filter:brightness(1.12)}.go:disabled{opacity:.6;cursor:default}
+.terms{background:var(--soft);padding:20px 22px 8px;margin-bottom:18px}.terms p{margin-bottom:12px}
+.terms details{margin-bottom:12px}summary{cursor:pointer;color:var(--blue);text-decoration:underline;text-underline-offset:3px;min-height:32px}.terms details p{margin:8px 0 0}
+.pre{border:2px dashed var(--box);padding:10px 14px}
+.c{padding:14px 0;border-bottom:1px solid var(--line);margin:0}.c legend{font-size:18px;float:left;width:100%;margin-bottom:4px;overflow-wrap:anywhere}.c div{clear:both;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0 14px}.c .o{padding:8px 0;gap:9px}.c .o input{width:24px;height:24px}
+#tally{margin:24px 0}.bar{display:flex;gap:4px;height:22px;margin-bottom:8px}.bar i{flex:1;border:2px solid var(--box)}
+.s0{background:var(--blue);border-color:var(--blue)!important}.s1{background:repeating-linear-gradient(135deg,var(--blue) 0 5px,transparent 5px 10px);border-color:var(--blue)!important}.s2{border-style:dashed!important}.s3{background:var(--line)}
+.lk{border:0;background:none;color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0;text-align:left}
+dl{margin:0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) auto;gap:4px 18px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}dt{font-weight:700}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+footer{border-top:1.5px solid var(--blue);color:var(--mute);font-size:16px;padding-block:20px 36px}footer p{margin:0}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.c div{grid-template-columns:repeat(2,minmax(0,1fr))}.go{width:100%}dl div{grid-template-columns:minmax(0,1fr) auto}dd{grid-column:1;grid-row:2}dl .lk{grid-column:2;grid-row:1/3}.sheet{border-width:0 0 1.5px;margin-top:0}header span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="sheet">
+<header><div class="w"><b>Product data transfer study</b><span>Akash Busunur Mallikarjuna</span></div><div id="p"></div></header>
+<main class="w"><form id="form" novalidate><button type="button" id="back">Back</button><p id="note"></p><h1 id="h" tabindex="-1">What happens when product data moves?</h1><p id="sub"></p><p id="err" role="alert" hidden></p><div id="body"></div><button class="go" id="go">Continue</button></form></main>
+<footer><div class="w"><p>This is my own project. It is not run by KTH. Please leave out confidential information and other people’s names.</p></div></footer></div>
+<script src="config.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CFG=window.STUDY||{},URL_=CFG.endpoint||'',LIVE=URL_.indexOf('https:')===0,MAIL=CFG.contact||'',KEY='transfer-study-final',FORM='2.2',NS='Not sure';
+const DATA=['CAD models','Drawings','Bills of materials','Revision history','Approvals and status','Documents','Supplier data','Links between items'],CO=['Intact','Needed fixing','Missing',NS];
+const ALONE=[NS,'No problems came up','No serious consequences','No extra effort','Nothing so far'];
+const KIND=['I work for a company','I am in academia','I work with PLM out of personal interest','A mix of these'];
+const Q=[
+{id:'consent',h:'What happens when product data moves?'},
+{id:'you',h:'About you'},
+{id:'move',k:'Transfer',h:'Which transfer do you remember best?',s:'Pick one real case. The most recent is usually the clearest.',o:['PLM to a new PLM system','CAD to PLM','PLM to ERP or MES','Exchange with a supplier or customer','Combining systems after a merger',NS],own:'If it was something else, what was it?'},
+{id:'data',k:'Data moved',m:1,h:'What had to move?',s:'Tick everything that applies.',o:[...DATA,NS],own:'Any other type of data?'},
+{id:'cond',k:'About the condition',h:'What condition was it in afterwards?',s:'Your best recollection is fine.',own:'What do you remember most about it?'},
+{id:'found',k:'How it was noticed',m:1,h:'How did you find out what condition it was in?',s:'Tick everything that applies.',o:['A planned check','Someone noticed by chance','Production ran into it','A supplier or customer told us','It came up in an audit','No problems came up',NS],own:'Did it happen another way?'},
+{id:'check',k:'How it was checked',m:1,h:'How was the data checked?',s:'What was really done, even if the plan said something else.',o:['Item by item, by hand','A sample, by hand','Spreadsheets or scripts','A tool from the system vendor','External consultants','There was no real check',NS],own:'Did you check it differently, or would you?'},
+{id:'effort',k:'About the effort',h:'How much work was the checking and fixing?',s:'A rough guess is enough.',two:[['people','How many people?',['1 to 2','3 to 5','6 to 10','11 to 25','More than 25','No extra effort',NS]],['time','How long did it take?',['Under a week','1 to 4 weeks','1 to 3 months','3 to 12 months','More than a year','No extra effort',NS]]],own:'Anything you want to add about the work?'},
+{id:'effect',k:'What it led to',m:1,h:'What did it lead to?',s:'Tick everything that applies.',o:['Project delay','Scrap or rework','Wrong parts ordered','Old system kept running longer','Extra cost','Less trust in the data','No serious consequences',NS],own:'Did anything else happen?'},
+{id:'tried',k:'Tried so far',m:1,h:'What has been tried to make it better?',s:'Include things that did not work.',o:['Bought a tool','Built something in-house','Brought in consultants','Set stricter data rules','Trained people','Nothing so far',NS],own:'What else was tried, and did it help?'},
+{id:'pay',k:'Who approves the money',m:1,h:'Who would approve money for fixing this?',s:'Roles only, no names.',o:['Head of engineering','IT or digitalisation','PLM owner','Project budget holder','Top management',NS],own:'Someone else?'},
+{id:'wish',k:'Biggest difference',m:1,h:'What would have helped the most?',s:'Tick the few that matter most to you.',o:['Cleaner data before the transfer','Clearer mapping rules','Earlier checking','Clear responsibility','More time','Better tools','More experienced people',NS],own:'How would you solve it?'}];
+const N=Q.length,blank=()=>({v:5,step:0,ret:0,done:0,id:Date.now().toString(36)+Math.random().toString(36).slice(2,10),a:{},o:{},c:{},p:{},y:{}});let S=blank(),busy=0;
+const A=k=>S.a[k]||[],O=k=>(S.o[k]||'').trim(),P=k=>(S.p[k]||'').trim(),kind=()=>KIND.indexOf(A('kind')[0]);
+const fields=()=>{const k=kind(),L=[['name','Full name','name','text',1]];if(k===3)L.push(['why','Why are you filling in this form?','off','area',1]);
+ if(k===2)L.push(['role','What do you work on?','off','text',1]);else L.push(['org',k===1?'University or institute':k===3?'Company or university':'Company','organization','text',1],['dept','Department','off','text',1],['role','Your role','organization-title','text',1]);
+ return [...L,['email','Email','email','email',0],['tel','Phone','tel','tel',0],['li','LinkedIn','url','text',2]]};
+const items=()=>{const l=A('data').filter(x=>x!==NS),t=O('data');if(t)l.push(t.length>60?t.slice(0,57)+'…':t);return l.length?l:['The data overall']};
+const cnt=c=>items().filter(x=>S.c[x]===c),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const gap=q=>{
+ if(q.id==='consent')return S.y.ok?0:['Please tick the first box if you want to take part.','y-ok'];
+ if(q.id==='you'){if(kind()<0)return ['Please choose the option that fits you best.','kind-0'];const f=fields().find(f=>f[4]===1&&!P(f[0]));if(f)return ['Please fill in: '+f[1],'p-'+f[0]];
+  if(!P('email')&&!P('tel'))return ['Please give an email address or a phone number.','p-email'];
+  if(P('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(P('email')))return ['The email address does not look complete.','p-email'];
+  return P('tel')&&(P('tel').replace(/\D/g,'').length<7||/[a-z]/i.test(P('tel')))?['The phone number does not look complete.','p-tel']:0}
+ if(q.id==='cond'){const j=items().findIndex(x=>!S.c[x]);return j<0?0:['Please choose one for each line. “Not sure” is fine.','c-'+j+'-0']}
+ if(q.two){const g=q.two.find(g=>!A(g[0]).length);return g?['Please answer both parts. “Not sure” is fine.',g[0]+'-0']:0}
+ return A(q.id).length||O(q.id)?0:['Please choose an answer or write your own.',q.id+'-0']};
+const opts=(k,m,o,l)=>`<fieldset><legend ${l?'':'hidden'}>${l||'Answers'}</legend>${o.map((x,i)=>`<label class="o"><input type="${m?'checkbox':'radio'}" name="${k}" id="${k}-${i}" value="${x}" ${A(k).includes(x)?'checked':''}><span>${x}</span></label>`).join('')}</fieldset>`;
+const field=f=>`<label class="f" for="p-${f[0]}"><span>${f[1]}${f[4]===2?' <em>(optional)</em>':''}</span>${f[3]==='area'?`<textarea id="p-${f[0]}" maxlength="800"></textarea>`:`<input id="p-${f[0]}" type="${f[3]}" autocomplete="${f[2]}" maxlength="150">`}</label>`;
+const drawFields=()=>{const L=fields();$('who').innerHTML=kind()<0?'':L.filter(f=>f[4]===1).map(field).join('')+'<p>I need one way to reach you. Email or phone, whichever you prefer.</p><div class="pair">'+L.filter(f=>!f[4]).map(field).join('')+'</div>'+L.filter(f=>f[4]===2).map(field).join('');if(kind()>=0)L.forEach(f=>$('p-'+f[0]).value=S.p[f[0]]||'')};
+const tally=()=>{const L=items(),t=CO.map(c=>[cnt(c).length,c.toLowerCase()]).filter(x=>x[0]).map(x=>x.join(' ')).join(', ');return t?`<div class="bar" aria-hidden="true">${CO.flatMap((c,i)=>cnt(c).map(()=>`<i class="s${i}"></i>`)).join('')}${L.filter(x=>!S.c[x]).map(()=>'<i></i>').join('')}</div>${t[0].toUpperCase()+t.slice(1)}`:''};
+const PRE=LIVE?'':'<p class="pre">Test version: this copy is not connected to the response sheet yet, so nothing was saved.</p>';
+const LINKS='<p class="ln">'+[MAIL&&['mailto:'+MAIL,MAIL],CFG.linkedin&&[CFG.linkedin,'LinkedIn'],CFG.github&&[CFG.github,'GitHub']].filter(Boolean).map(x=>`<a href="${esc(x[0])}" target="_blank" rel="noopener">${esc(x[1])}</a>`).join('')+'</p>';
+const TERMS=()=>[['Who is asking.','Akash Busunur Mallikarjuna. '+(MAIL?'You can reach me at '+esc(MAIL)+'.':'To reach me, reply to the message that brought you here.')],['What I collect.','Your name, contact and work details, and your answers.'],['Why.','To understand the problems people have when product data moves. What I learn may later lead to a product or service.']];
+const MORE='<details><summary>How your data is handled</summary><p>Your answers go into a private Google Sheet that only I can open. I do not pass them on, and I delete them within 12 months. You can ask me to see, correct or delete them, or withdraw your consent, whenever you want. You can also complain to your data protection authority (IMY in Sweden).</p></details>';
+const TICK=[['ok','I agree that my details and answers are stored and used as described here.'],['call','You may contact me with follow-up questions. (Optional)'],['quote','You may quote my words without my name or organisation. (Optional)']];
+const rows=()=>{const r=[[1,'Taking part as',A('kind').join('')],...fields().map(f=>[1,f[1],P(f[0])])];
+ Q.slice(2).forEach((q,j)=>{const i=j+2;if(q.id==='cond')CO.forEach(c=>r.push([i,c===NS?'Condition not sure':c,cnt(c).join(', ')]));if(q.two)q.two.forEach(g=>r.push([i,g[1],A(g[0]).join('')]));r.push([i,q.k,[A(q.id).join(', '),O(q.id)].filter(Boolean).join('\n')])});
+ r.push([0,'Consent','Given '+S.y.at],[0,'Follow-up questions',S.y.call?'Yes':'No'],[0,'Anonymous quotes',S.y.quote?'Yes':'No']);return r.filter(x=>x[2])};
+const payload=()=>{const d={id:S.id,kind:A('kind').join(''),consentAt:S.y.at,consentForm:FORM,followUp:S.y.call?'Yes':'No',quotes:S.y.quote?'Yes':'No',intact:cnt(CO[0]).join(', '),fixing:cnt(CO[1]).join(', '),missing:cnt(CO[2]).join(', '),unsure:cnt(NS).join(', '),people:A('people').join(''),time:A('time').join('')};
+ fields().forEach(f=>d[f[0]]=P(f[0]));Q.slice(2).forEach(q=>{d[q.id]=A(q.id).join(', ');d[q.id+'Own']=O(q.id)});return d};
+const err=(m,id)=>{$('err').textContent=m||'';$('err').hidden=!m;if(m){const t=id&&$(id);if(t){t.focus({preventScroll:true});$('err').scrollIntoView({block:'center'})}}};
+const render=move=>{const i=S.step,q=Q[i],end=i===N;err();
+ $('back').hidden=!i||S.done;$('go').hidden=!!S.done;$('go').disabled=false;$('p').style.width=(S.done?100:i/N*100)+'%';
+ $('sub').textContent=q&&q.s||'';$('sub').hidden=!(q&&q.s);
+ $('note').textContent=S.done?'':i===2?`Thanks, ${P('name').split(/\s+/)[0]}. Now think of one real case.`:i===7?'You are halfway through.':i===11?'This is the last question.':'';$('note').hidden=!$('note').textContent;
+ $('go').textContent=!i?'Agree and continue':end?'Submit':S.ret?'Save and return':'Continue';
+ if(S.done){$('h').textContent='Thank you for your time';$('body').innerHTML=''+PRE+'<p>What you shared comes from your own experience, and I cannot find that in books or reports. It will be a valuable part of my further studies on product data.</p><p>If you would like a copy of your answers, or want them changed or deleted, '+(MAIL?'email me at '+esc(MAIL):'reply to the message that brought you here')+'.</p><p>Akash</p>'+LINKS+'<button type="button" class="lk" id="again">Fill in the form for another case</button>'}
+ else if(end){$('h').textContent='Check your answers';$('body').innerHTML=`<div id="tally">${tally()}</div><dl>`+rows().map(x=>`<div><dt>${x[1]}</dt><dd>${esc(x[2])}</dd><button type="button" class="lk" data-go="${x[0]}" aria-label="Change ${x[1]}">Change</button></div>`).join('')+'</dl>'+'<p></p>'}
+ else{$('h').textContent=q.h;
+ if(!i)$('body').innerHTML='<div class="me"><img src="photo.jpg" alt="Akash by the water in the evening" onerror="this.remove()"><p>Hi, I’m Akash. I worked as a design engineer, and I am now doing my master’s in Production Engineering and Management at KTH.</p><p>I am collecting real stories about moving product data between systems such as PLM, CAD and ERP. I want to hear which moves went well and which did not.</p><p>There are a few questions. It takes about 4 to 5 minutes.</p></div>'+LINKS+'<h2>Before you start</h2><div class="terms">'+TERMS().map(x=>`<p><b>${x[0]}</b> ${x[1]}</p>`).join('')+MORE+'</div>'+TICK.map(x=>`<label class="o"><input type="checkbox" id="y-${x[0]}" ${S.y[x[0]]?'checked':''}><span>${x[1]}</span></label>`).join('')+'<p></p>';
+ else if(i===1){$('body').innerHTML=opts('kind',0,KIND,'Which describes you best?')+'<div id="who"></div>';drawFields()}
+ else{$('body').innerHTML=(q.id==='cond'?items().map((x,j)=>`<fieldset class="c"><legend>${esc(x)}</legend><div>${CO.map((c,n)=>`<label class="o"><input type="radio" name="c${j}" id="c-${j}-${n}" data-j="${j}" value="${c}" ${S.c[x]===c?'checked':''}><span>${c}</span></label>`).join('')}</div></fieldset>`).join('')+`<div id="tally" aria-live="polite">${tally()}</div>`:q.two?q.two.map(g=>opts(g[0],0,g[2],g[1])).join(''):opts(q.id,q.m,q.o))+`<label class="f" for="own"><span>${q.own}</span><textarea id="own" maxlength="1500"></textarea></label>`;$('own').value=S.o[q.id]||''}}
+ if(move){scrollTo(0,0);$('h').focus({preventScroll:true})}};
+$('body').addEventListener('change',e=>{const t=e.target;if(t.id.startsWith('y-')){const k=t.id.slice(2);S.y[k]=t.checked;if(k==='ok')S.y.at=t.checked?new Date().toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'}):''}
+ else if(t.dataset.j){S.c[items()[t.dataset.j]]=t.value;$('tally').innerHTML=tally()}
+ else if(t.type==='radio'){S.a[t.name]=[t.value];if(t.name==='kind')drawFields()}
+ else if(t.type==='checkbox'){const l=A(t.name).filter(x=>x!==t.value);S.a[t.name]=!t.checked?l:ALONE.includes(t.value)?[t.value]:[...l.filter(x=>!ALONE.includes(x)),t.value];document.querySelectorAll(`[name="${t.name}"]`).forEach(b=>b.checked=A(t.name).includes(b.value))}
+ else return;err();save()});
+$('body').addEventListener('input',e=>{const t=e.target;if(t.id==='own')S.o[Q[S.step].id]=t.value;else if(t.id.startsWith('p-'))S.p[t.id.slice(2)]=t.value;else return;save()});
+$('body').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;if(b.id==='again'){const o=S;S=blank();S.p=o.p;S.a.kind=o.a.kind;save();render(1)}else if(b.dataset.go){S.ret=1;S.step=+b.dataset.go;save();render(1)}});
+$('back').onclick=()=>{if(busy)return;S.step=S.ret?N:S.step-1;S.ret=0;save();render(1)};
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const q=Q[S.step];
+ if(q){const g=gap(q);if(g)return err(...g);let n=S.ret?N:S.step+1;if(n===N){const x=Q.findIndex(gap);if(x>=0)n=x;else S.ret=0}S.step=n;save();render(1);return}
+ const x=Q.findIndex(gap);if(x>=0){S.step=x;S.ret=1;render(1);return err(...gap(Q[x]))}
+ if(LIVE){busy=1;$('go').disabled=true;$('go').textContent='Saving…';
+  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000),a=await fetch(URL_,{method:'POST',body:JSON.stringify(payload()),signal:c.signal});clearTimeout(t);if(!(await a.json()).ok)throw 0;busy=0}
+  catch(z){busy=0;$('go').disabled=false;$('go').textContent='Submit again';return err('That did not save. Your answers are still here. Please try again.','go')}}
+ try{localStorage.removeItem(KEY)}catch(z){}S.done=1;render(1)});
+const start=d=>{let o=d&&d.v===5?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(o&&o.v===5&&o.a&&o.o&&o.c&&o.p&&o.y)S={...blank(),...o};S.done=0;S.step=Math.min(Math.max(S.step|0,0),N);render()};
+render();const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>S);if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}</script></body></html>
